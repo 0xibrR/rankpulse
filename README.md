@@ -1,57 +1,57 @@
 # RankPulse Android
 
-تطبيق أندرويد لفتح RankPulse بواجهة أقرب للتطبيقات الأصلية، مع إبقاء محتوى المنصة مستضافاً على موقع RankPulse.
+A Kotlin Android app for accessing RankPulse through a mobile-friendly native shell. The RankPulse website remains hosted remotely and provides the page content.
 
-## المزايا
+## Features
 
-- شاشة بداية بألوان وعلامة النبض الخاصة بالموقع.
-- شريط علوي لعلامة RankPulse وحالة الاتصال.
-- تنقّل سفلي بين الصفحة الرئيسية، النظرة العامة، المراقبات، السجل، والتنبيهات.
-- شاشة Skeleton قصيرة أثناء تحميل الصفحات.
-- تنبيه عند انقطاع الإنترنت، مع زر لإعادة المحاولة.
-- فتح روابط RankPulse داخل التطبيق، وفتح الروابط الخارجية بمتصفح الجهاز.
+- Branded Android launch screen and app icon using the RankPulse pulse mark.
+- Native app bar with RankPulse branding and connection status.
+- Bottom navigation for Home, Overview, Monitors, History, and Alerts.
+- A loading skeleton while pages and dashboard data load.
+- An offline notice with a retry action when internet access is unavailable.
+- RankPulse links open in the app; external links open in the device browser.
 
-## متطلبات المشروع
+## Requirements
 
-- Android Studio مع Android SDK 37.
-- Gradle Wrapper المرفق بالمشروع، الإصدار 9.6.0.
-- الحد الأدنى للنظام: Android 8.0 (API 26).
-- معرّف التطبيق: `com.rankpulse.mobile`.
+- Android Studio with Android SDK 37.
+- The Gradle Wrapper included in this project (Gradle 9.6.0).
+- Minimum supported Android version: Android 8.0 (API 26).
+- Application ID: `com.rankpulse.mobile`.
 
-## فتح المشروع وتشغيله
+## Open and run the project
 
-1. افتح مجلد المشروع `RankPulse` في Android Studio.
-2. انتظر مزامنة Gradle.
-3. شغّل إعداد `app` على محاكي أو جهاز أندرويد.
+1. Open the `RankPulse` project folder in Android Studio.
+2. Allow Gradle sync to finish.
+3. Run the `app` configuration on an Android emulator or device.
 
-يحتاج التطبيق إلى اتصال بالإنترنت لعرض محتوى الموقع. الرابط الأساسي هو:
+An internet connection is required to load the website content:
 
-- الصفحة الرئيسية: https://rankpulse-api.whitebush-33c646e4.francecentral.azurecontainerapps.io/
-- لوحة التحكم: https://rankpulse-api.whitebush-33c646e4.francecentral.azurecontainerapps.io/dashboard
+- Home: https://rankpulse-api.whitebush-33c646e4.francecentral.azurecontainerapps.io/
+- Dashboard: https://rankpulse-api.whitebush-33c646e4.francecentral.azurecontainerapps.io/dashboard
 
-## بناء نسخة Debug
+## Build a Debug APK
 
-من PowerShell داخل مجلد المشروع:
+From PowerShell in the project folder, run:
 
 ```powershell
 .\gradlew.bat :app:assembleDebug
 ```
 
-ينتج ملف التثبيت هنا:
+The APK is generated at:
 
 ```text
 app\build\outputs\apk\debug\app-debug.apk
 ```
 
-هذه نسخة Debug للتجربة. للنشر أو التسليم كنسخة Release، أنشئ إعداد توقيع Release بمفتاح يملكه صاحب التطبيق، ولا تضف ملف المفتاح أو بياناته إلى Git.
+This is a Debug build for development and review. Before publishing or delivering a Release build, configure signing with a key owned by the app owner. Do not commit signing keys or credentials.
 
-## ملفات أساسية
+## Key files
 
-- `app/src/main/java/com/rankpulse/mobile/MainActivity.kt` — WebView، التنقّل، وحالة الاتصال.
-- `app/src/main/res/layout/activity_main.xml` — واجهة التطبيق والـSkeleton.
-- `app/src/main/res/menu/bottom_navigation.xml` — وجهات شريط التنقّل السفلي.
-- `app/src/main/res/values/themes.xml` — الثيم وشاشة البداية.
+- `app/src/main/java/com/rankpulse/mobile/MainActivity.kt` — WebView, navigation, loading, and connectivity handling.
+- `app/src/main/res/layout/activity_main.xml` — app bar, WebView, loading skeleton, offline panel, and bottom navigation.
+- `app/src/main/res/menu/bottom_navigation.xml` — bottom navigation destinations.
+- `app/src/main/res/values/themes.xml` — app theme and splash screen.
 
-## ملاحظة عن المحتوى
+## Content and connectivity
 
-التنقّل والهيكل الخارجي أصليان في أندرويد، بينما صفحات RankPulse نفسها تُحمّل من الموقع داخل WebView. عند عدم توفر الإنترنت يعرض التطبيق حالة اتصال من دون محتوى الموقع، ثم يتيح إعادة المحاولة بعد عودة الاتصال.
+The app's outer shell and navigation are native Android UI. RankPulse pages are loaded from the website inside a WebView. When internet access is unavailable, the app displays an offline state instead of website content and lets the user retry after connectivity returns.
