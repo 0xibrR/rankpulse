@@ -1,19 +1,203 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    android:background="@color/app_background"
+    android:orientation="vertical"
     tools:context=".MainActivity">
 
-    <TextView
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="Hello World!"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent" />
+    <LinearLayout
+        android:id="@+id/appHeader"
+        android:layout_width="match_parent"
+        android:layout_height="68dp"
+        android:background="@color/app_surface"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingStart="18dp"
+        android:paddingEnd="20dp">
 
-</androidx.constraintlayout.widget.ConstraintLayout>
+        <ImageView
+            android:id="@+id/brandMark"
+            android:layout_width="42dp"
+            android:layout_height="42dp"
+            android:background="@drawable/brand_mark_background"
+            android:contentDescription="@string/app_icon_description"
+            android:padding="6dp"
+            android:scaleType="fitCenter"
+            android:src="@drawable/ic_rankpulse_splash" />
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="12dp"
+            android:layout_weight="1"
+            android:orientation="vertical">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:fontFamily="sans-serif-medium"
+                android:text="RankPulse"
+                android:textColor="@color/brand_text"
+                android:textSize="17sp" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="1dp"
+                android:letterSpacing="0.12"
+                android:text="CLOUD MONITORING"
+                android:textColor="@color/brand_muted"
+                android:textSize="10sp" />
+        </LinearLayout>
+
+        <View
+            android:id="@+id/statusDot"
+            android:layout_width="8dp"
+            android:layout_height="8dp"
+            android:background="@drawable/status_dot_background" />
+
+        <TextView
+            android:id="@+id/connectionStatus"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="7dp"
+            android:fontFamily="sans-serif-medium"
+            android:text="@string/status_live"
+            android:textColor="@color/status_success"
+            android:textSize="11sp" />
+    </LinearLayout>
+
+    <ProgressBar
+        android:id="@+id/progressBar"
+        style="?android:attr/progressBarStyleHorizontal"
+        android:layout_width="match_parent"
+        android:layout_height="3dp"
+        android:max="100"
+        android:progressTint="@color/brand_primary"
+        android:visibility="gone" />
+
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:background="@color/app_background">
+
+        <WebView
+            android:id="@+id/webView"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:background="@color/app_background"
+            android:contentDescription="@string/dashboard_content_description" />
+
+        <LinearLayout
+            android:id="@+id/skeletonPanel"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:background="@color/app_background"
+            android:orientation="vertical"
+            android:padding="20dp"
+            android:visibility="gone">
+
+            <View android:layout_width="132dp" android:layout_height="24dp" android:background="@drawable/skeleton_placeholder_background" />
+            <View android:layout_width="204dp" android:layout_height="13dp" android:layout_marginTop="10dp" android:background="@drawable/skeleton_placeholder_background" />
+
+            <LinearLayout android:layout_width="match_parent" android:layout_height="116dp" android:layout_marginTop="22dp" android:orientation="horizontal">
+                <LinearLayout android:layout_width="0dp" android:layout_height="match_parent" android:layout_marginEnd="6dp" android:layout_weight="1" android:background="@drawable/skeleton_card_background" android:orientation="vertical" android:padding="16dp">
+                    <View android:layout_width="72dp" android:layout_height="11dp" android:background="@drawable/skeleton_placeholder_background" />
+                    <View android:layout_width="88dp" android:layout_height="25dp" android:layout_marginTop="14dp" android:background="@drawable/skeleton_placeholder_background" />
+                    <View android:layout_width="58dp" android:layout_height="9dp" android:layout_marginTop="9dp" android:background="@drawable/skeleton_placeholder_background" />
+                </LinearLayout>
+                <LinearLayout android:layout_width="0dp" android:layout_height="match_parent" android:layout_marginStart="6dp" android:layout_weight="1" android:background="@drawable/skeleton_card_background" android:orientation="vertical" android:padding="16dp">
+                    <View android:layout_width="80dp" android:layout_height="11dp" android:background="@drawable/skeleton_placeholder_background" />
+                    <View android:layout_width="62dp" android:layout_height="25dp" android:layout_marginTop="14dp" android:background="@drawable/skeleton_placeholder_background" />
+                    <View android:layout_width="98dp" android:layout_height="9dp" android:layout_marginTop="9dp" android:background="@drawable/skeleton_placeholder_background" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <LinearLayout android:layout_width="match_parent" android:layout_height="178dp" android:layout_marginTop="18dp" android:background="@drawable/skeleton_card_background" android:orientation="vertical" android:padding="16dp">
+                <View android:layout_width="118dp" android:layout_height="14dp" android:background="@drawable/skeleton_placeholder_background" />
+                <View android:layout_width="match_parent" android:layout_height="1dp" android:layout_marginTop="16dp" android:background="@color/brand_border" />
+                <View android:layout_width="260dp" android:layout_height="12dp" android:layout_marginTop="18dp" android:background="@drawable/skeleton_placeholder_background" />
+                <View android:layout_width="210dp" android:layout_height="12dp" android:layout_marginTop="14dp" android:background="@drawable/skeleton_placeholder_background" />
+                <View android:layout_width="275dp" android:layout_height="12dp" android:layout_marginTop="14dp" android:background="@drawable/skeleton_placeholder_background" />
+            </LinearLayout>
+
+            <LinearLayout android:layout_width="match_parent" android:layout_height="142dp" android:layout_marginTop="18dp" android:background="@drawable/skeleton_card_background" android:orientation="vertical" android:padding="16dp">
+                <View android:layout_width="105dp" android:layout_height="14dp" android:background="@drawable/skeleton_placeholder_background" />
+                <View android:layout_width="match_parent" android:layout_height="1dp" android:layout_marginTop="16dp" android:background="@color/brand_border" />
+                <View android:layout_width="250dp" android:layout_height="12dp" android:layout_marginTop="18dp" android:background="@drawable/skeleton_placeholder_background" />
+                <View android:layout_width="195dp" android:layout_height="12dp" android:layout_marginTop="14dp" android:background="@drawable/skeleton_placeholder_background" />
+            </LinearLayout>
+        </LinearLayout>
+        <LinearLayout
+            android:id="@+id/offlinePanel"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:background="@color/app_background"
+            android:gravity="center"
+            android:orientation="vertical"
+            android:padding="32dp"
+            android:visibility="gone">
+
+            <TextView
+                android:layout_width="72dp"
+                android:layout_height="72dp"
+                android:background="@drawable/offline_icon_background"
+                android:fontFamily="sans-serif-medium"
+                android:gravity="center"
+                android:text="!"
+                android:textColor="@color/brand_primary_light"
+                android:textSize="34sp" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="22dp"
+                android:fontFamily="sans-serif-medium"
+                android:text="@string/offline_title"
+                android:textColor="@color/brand_text"
+                android:textSize="22sp" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="9dp"
+                android:gravity="center"
+                android:lineSpacingExtra="3dp"
+                android:text="@string/offline_message"
+                android:textColor="@color/brand_muted"
+                android:textSize="15sp" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/retryButton"
+                android:layout_width="match_parent"
+                android:layout_height="52dp"
+                android:layout_marginTop="26dp"
+                android:maxWidth="260dp"
+                android:text="@string/retry_connection"
+                android:textAllCaps="false"
+                android:textSize="15sp"
+                app:backgroundTint="@color/brand_primary"
+                app:cornerRadius="14dp"
+                app:icon="@android:drawable/ic_popup_sync"
+                app:iconGravity="textStart"
+                app:iconTint="@color/white" />
+        </LinearLayout>
+    </FrameLayout>
+
+    <com.google.android.material.bottomnavigation.BottomNavigationView
+        android:id="@+id/bottomNavigation"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@color/app_surface"
+        app:itemIconSize="21dp"
+        app:itemIconTint="@color/bottom_navigation_tint"
+        app:itemTextColor="@color/bottom_navigation_tint"
+        app:labelVisibilityMode="labeled"
+        app:menu="@menu/bottom_navigation" />
+
+</LinearLayout>

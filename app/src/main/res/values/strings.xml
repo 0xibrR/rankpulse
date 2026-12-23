@@ -1,3 +1,16 @@
 <resources>
     <string name="app_name">RankPulse</string>
+    <string name="dashboard_content_description">RankPulse dashboard</string>
+    <string name="offline_title">No internet connection</string>
+    <string name="offline_message">Check your internet connection, then try loading the dashboard again.</string>
+    <string name="retry_connection">Try again</string>
+    <string name="no_internet_toast">No internet connection</string>
+    <string name="status_live">LIVE</string>
+    <string name="status_offline">NO INTERNET</string>
+    <string name="nav_home">Home</string>
+    <string name="nav_overview">Overview</string>
+    <string name="nav_monitors">Monitors</string>
+    <string name="nav_history">History</string>
+    <string name="nav_alerts">Alerts</string>
+    <string name="app_icon_description">RankPulse pulse logo</string>
 </resources>
